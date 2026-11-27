@@ -2,6 +2,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <parent>
+    <groupId>io.github.jinahya</groupId>
+    <artifactId>jakarta-persistence-applied-data-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <relativePath />
+  </parent>
+
   <!--
     Modelled on the sibling oracle-sample-schemas-spring-data: its root pom, with its one-module-per-schema layout
     folded into this single jar, as mysql-sakila-persistence is a single jar too. Parent-less, as that one is.
@@ -45,8 +52,6 @@
   </issueManagement>
 
   <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <!--
       As upstream (mysql-sakila-persistence): main sources at release 17, tests at 25. 17 is upstream's floor, and
@@ -54,23 +59,9 @@
       they take the current LTS.
       -->
     <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>${maven.compiler.source}</maven.compiler.target>
-    <maven.compiler.release>${maven.compiler.target}</maven.compiler.release>
     <maven.compiler.testSource>25</maven.compiler.testSource>
     <maven.compiler.testTarget>${maven.compiler.testSource}</maven.compiler.testTarget>
     <maven.compiler.testRelease>${maven.compiler.testSource}</maven.compiler.testRelease>
-    <!--
-      Keep parameter names in the class files, as upstream does: method validation reports them
-      (findAllByTitle.offset, not .arg1), and Spring Data and MyBatis can bind named parameters by them.
-      -->
-    <maven.compiler.parameters>true</maven.compiler.parameters>
-
-    <!--
-      Boot 4, not 3: it manages jakarta.persistence-api 3.2, which the upstream mappings are written against
-      (upstream: persistence.version 3.2, jakarta.jakartaee-bom 11.0.0). Boot 3.x manages 3.1. Do not downgrade.
-      -->
-    <!-- https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html -->
-    <version.org.springframework.boot>4.1.2</version.org.springframework.boot>
 
     <!-- Local SNAPSHOT only: `./mvnw -DskipTests install` the sibling checkout to pick up a change there. -->
     <version.mysql-sakila-persistence>0.0.1-SNAPSHOT</version.mysql-sakila-persistence>
@@ -81,8 +72,6 @@
       -->
     <!-- https://central.sonatype.com/artifact/io.github.jinahya/jinahya-persistence-test-utils/versions -->
     <version.jinahya-persistence>0.6.9</version.jinahya-persistence>
-    <!-- https://central.sonatype.com/artifact/uk.co.jemos.podam/podam/versions -->
-    <version.uk.co.jemos.podam>8.0.2.RELEASE</version.uk.co.jemos.podam>
 
     <!--
       Not in Boot's BOM. mybatis-spring-boot 4.1.0 is built against Boot 4.1.0, MyBatis 3.5.19 and
@@ -101,8 +90,6 @@
     <!-- https://central.sonatype.com/artifact/org.locationtech.jts/jts-core/versions -->
     <version.org.locationtech.jts>1.20.0</version.org.locationtech.jts>
 
-    <!-- https://central.sonatype.com/artifact/io.github.jinahya/jinahya-object-randomizer/versions -->
-    <version.jinahya-object-randomizer>0.0.7</version.jinahya-object-randomizer>
   </properties>
 
   <dependencyManagement>
@@ -119,12 +106,6 @@
         <version>${version.org.springframework.boot}</version>
         <type>pom</type>
         <scope>import</scope>
-      </dependency>
-
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-object-randomizer</artifactId>
-        <version>${version.jinahya-object-randomizer}</version>
       </dependency>
 
       <!-- The upstream entity jar. -->
@@ -154,11 +135,6 @@
         <groupId>io.github.jinahya</groupId>
         <artifactId>jinahya-persistence-test-utils</artifactId>
         <version>${version.jinahya-persistence}</version>
-      </dependency>
-      <dependency>
-        <groupId>uk.co.jemos.podam</groupId>
-        <artifactId>podam</artifactId>
-        <version>${version.uk.co.jemos.podam}</version>
       </dependency>
 
       <dependency>
@@ -342,22 +318,6 @@
   </dependencies>
 
   <build>
-    <pluginManagement>
-      <plugins>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-compiler-plugin</artifactId>
-          <!-- https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-compiler-plugin/versions -->
-          <version>3.16.0</version>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-enforcer-plugin</artifactId>
-          <!-- https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-enforcer-plugin/versions -->
-          <version>3.6.3</version>
-        </plugin>
-      </plugins>
-    </pluginManagement>
     <plugins>
       <!--
         Lombok on the processor path of both executions, default-compile and default-testCompile. The <path> takes
@@ -391,20 +351,6 @@
             <configuration>
               <rules>
                 <dependencyConvergence/>
-              </rules>
-            </configuration>
-          </execution>
-          <execution>
-            <!-- The build JDK: the tests compile at release 25 above; the main sources at 17, through the release flag. -->
-            <id>enforce-require-java-version</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <configuration>
-              <rules>
-                <requireJavaVersion>
-                  <version>[25,)</version>
-                </requireJavaVersion>
               </rules>
             </configuration>
           </execution>
