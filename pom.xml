@@ -4,9 +4,8 @@
 
   <parent>
     <groupId>io.github.jinahya</groupId>
-    <artifactId>jakarta-persistence-applied-data-parent</artifactId>
+    <artifactId>jakarta-persistence-applied-book-data-projects</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <relativePath />
   </parent>
 
   <!--
