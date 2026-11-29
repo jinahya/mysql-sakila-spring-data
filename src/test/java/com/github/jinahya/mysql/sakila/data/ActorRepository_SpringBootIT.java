@@ -356,7 +356,7 @@ class ActorRepository_SpringBootIT
         void __Exercise() {
             try (var found =
                          repositoryInstance().findAllByFirstNameStartingWithOrderByFirstNameAscActorIdAsc(
-                    "JU")) {
+                                 "JU")) {
                 assertThat(found.toList())
                         .extracting(Actor::getActorId)
                         .containsExactly(57, 35, 27, 47, 186, 199, 123);
@@ -376,7 +376,7 @@ class ActorRepository_SpringBootIT
         void __Transactional(final String prefix) {
             try (var found =
                          repositoryInstance().findAllByFirstNameStartingWithOrderByFirstNameAscActorIdAsc(
-                    prefix)) {
+                                 prefix)) {
                 assertThat(found.toList())
                         .isNotEmpty()
                         .allSatisfy(
@@ -398,7 +398,7 @@ class ActorRepository_SpringBootIT
             assertThatThrownBy(() -> {
                 try (var found =
                              repositoryInstance().findAllByFirstNameStartingWithOrderByFirstNameAscActorIdAsc(
-                        prefix)) {
+                                     prefix)) {
                     found.forEach(a -> {
                     });
                 }

@@ -265,10 +265,10 @@ public interface PaymentRepository
      * sum ({@code SAKILA_SCHEMA_I_01}, the book's pick, which orders by {@code st.storeId}).
      * <p>
      * A payment names no store; the store is that of the copy the payment's rental rented out. So
-     * the payments are joined through their {@link Payment_#RENTAL} to the rental's inventory and on
-     * to the copy's store, and grouped there; the store is selected whole, and the payments grouped
-     * by the store itself. A payment which refers to no rental is left out by the inner join. The
-     * count query counts the distinct stores reached along the same path.
+     * the payments are joined through their {@link Payment_#RENTAL} to the rental's inventory and
+     * on to the copy's store, and grouped there; the store is selected whole, and the payments
+     * grouped by the store itself. A payment which refers to no rental is left out by the inner
+     * join. The count query counts the distinct stores reached along the same path.
      *
      * @param pageable the page to return, and its sort, by {@code payments} or {@code total}, or by
      *                 an attribute of the store through {@code st} ({@code st.storeId}, ...); must
@@ -291,6 +291,4 @@ public interface PaymentRepository
                    JOIN r.inventory i
                    JOIN i.store st""")
     Page<Tuple> SAKILA_SCHEMA_I_01(Pageable pageable);
-
-
 }

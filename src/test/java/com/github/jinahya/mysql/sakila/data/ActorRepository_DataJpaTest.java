@@ -371,7 +371,7 @@ class ActorRepository_DataJpaTest
             final var other = saveActor(randomName(), randomName());
             try (var found =
                          repositoryInstance().findAllByFirstNameStartingWithOrderByFirstNameAscActorIdAsc(
-                    prefix)) {
+                                 prefix)) {
                 assertThat(found.toList())
                         .containsExactly(a2, a3, b1)
                         .doesNotContain(other)
@@ -386,7 +386,7 @@ class ActorRepository_DataJpaTest
         void _Empty_Unknown() {
             try (var found =
                          repositoryInstance().findAllByFirstNameStartingWithOrderByFirstNameAscActorIdAsc(
-                    randomName())) {
+                                 randomName())) {
                 assertThat(found).isEmpty();
             }
         }
@@ -402,7 +402,7 @@ class ActorRepository_DataJpaTest
             assertThatThrownBy(() -> {
                 try (var found =
                              repositoryInstance().findAllByFirstNameStartingWithOrderByFirstNameAscActorIdAsc(
-                        randomName())) {
+                                     randomName())) {
                     found.forEach(a -> {
                     });
                 }
