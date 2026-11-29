@@ -1,6 +1,6 @@
 package com.github.jinahya.mysql.sakila.data;
 
-import com.github.jinahya.persistence.test.util.JinahyaPersistenceTestUtils;
+import com.github.jinahya.persistence.test.util.JinahyaEntityManagerTestUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -107,7 +107,7 @@ abstract class _Repository_SpringBootIT<T extends _Repository<U, V>, U, V>
      * @return a random entity, or an empty optional if the table holds none.
      */
     Optional<U> selectRandom() {
-        return JinahyaPersistenceTestUtils.selectRandom(entityManager(), entityClass);
+        return JinahyaEntityManagerTestUtils.selectRandomEntity(entityManager(), entityClass);
     }
 
     /**

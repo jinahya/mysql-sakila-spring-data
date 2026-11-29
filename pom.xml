@@ -65,8 +65,6 @@
       The versions below are the ones upstream's pom names (version.* properties of the same name), so that what
       compiles here against its test-companion jar is what that jar was compiled against.
       -->
-    <!-- https://central.sonatype.com/artifact/io.github.jinahya/jinahya-persistence-test-utils/versions -->
-    <version.jinahya-persistence>0.6.9</version.jinahya-persistence>
 
     <!--
       Not in Boot's BOM. mybatis-spring-boot 4.1.0 is built against Boot 4.1.0, MyBatis 3.5.19 and
@@ -119,17 +117,6 @@
         <artifactId>mysql-sakila-persistence</artifactId>
         <version>${version.mysql-sakila-persistence}</version>
         <classifier>test-companion</classifier>
-      </dependency>
-
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-persistence-utils</artifactId>
-        <version>${version.jinahya-persistence}</version>
-      </dependency>
-      <dependency>
-        <groupId>io.github.jinahya</groupId>
-        <artifactId>jinahya-persistence-test-utils</artifactId>
-        <version>${version.jinahya-persistence}</version>
       </dependency>
 
       <dependency>
@@ -285,12 +272,12 @@
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-utils</artifactId>
+      <artifactId>jinahya-persistence-utils-11</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-test-utils</artifactId>
+      <artifactId>jinahya-persistence-test-utils-11</artifactId>
       <scope>test</scope>
     </dependency>
     <!-- What the upstream randomizers fill instances with. -->
