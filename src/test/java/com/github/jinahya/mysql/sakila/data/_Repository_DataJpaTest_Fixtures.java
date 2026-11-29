@@ -60,8 +60,10 @@ class _Repository_DataJpaTest_Fixtures {
     }
 
     City city(final Country country) {
-        final var city = randomized(City.class);
-        city.setCountry(country);
+        // City.setCountry is package-private; City.of(Country) sets it from here, and the randomizer fills the
+        // name alone
+        final var city = City.of(country);
+        city.setCity(randomized(City.class).getCity());
         return cityRepository.save(city);
     }
 

@@ -69,9 +69,8 @@ class CityRepository_DataJpaTest
      * @return the saved city, managed in the test's persistence context.
      */
     private City saveCity(final String name, final Country country) {
-        final var city = _Repository_DataJpaTest_Fixtures.randomized(City.class);
+        final var city = City.of(country);
         city.setCity(name);
-        city.setCountry(country);
         return repositoryInstance().save(city);
     }
 
