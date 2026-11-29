@@ -5,7 +5,7 @@
   <parent>
     <groupId>io.github.jinahya</groupId>
     <artifactId>jakarta-persistence-applied-book-projects-data</artifactId>
-    <version>0.6.12-SNAPSHOT</version>
+    <version>0.6.12</version>
   </parent>
 
   <!--
@@ -59,7 +59,7 @@
     <maven.compiler.testRelease>${maven.compiler.testSource}</maven.compiler.testRelease>
 
     <!-- Local SNAPSHOT only: `./mvnw -DskipTests install` the sibling checkout to pick up a change there. -->
-    <version.mysql-sakila-persistence>0.6.12-SNAPSHOT</version.mysql-sakila-persistence>
+    <version.mysql-sakila-persistence>0.6.12</version.mysql-sakila-persistence>
 
     <!--
       The versions below are the ones upstream's pom names (version.* properties of the same name), so that what
