@@ -4,7 +4,7 @@
 
   <parent>
     <groupId>io.github.jinahya</groupId>
-    <artifactId>jakarta-persistence-applied-book-data-projects</artifactId>
+    <artifactId>jakarta-persistence-applied-book-projects-data</artifactId>
     <version>0.0.1-SNAPSHOT</version>
   </parent>
 
@@ -21,10 +21,6 @@
   <description>Spring Data for the MySQL Sakila Sample Database</description>
   <url>https://github.com/jinahya/${project.artifactId}</url>
   <inceptionYear>2026</inceptionYear>
-  <organization>
-    <name>Jinahya, Inc.</name>
-    <url>https://jinahya.com</url>
-  </organization>
 
   <developers>
     <developer>
